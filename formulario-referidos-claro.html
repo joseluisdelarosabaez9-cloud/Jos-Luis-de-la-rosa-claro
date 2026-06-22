@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Solicitud Fibra Óptica Claro — José Luis De La Rosa</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #f5f5f5;
+    color: #1a1a1a;
+    min-height: 100vh;
+    padding: 0 0 3rem;
+  }
+
+  /* HERO */
+  .hero {
+    background: #CC0000;
+    color: white;
+    padding: 2rem 1.5rem 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; left: 0; right: 0;
+    height: 40px;
+    background: #f5f5f5;
+    clip-path: ellipse(55% 100% at 50% 100%);
+  }
+  .logo-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: white;
+    color: #CC0000;
+    font-weight: 700;
+    font-size: 20px;
+    padding: 6px 18px;
+    border-radius: 50px;
+    margin-bottom: 1.25rem;
+    letter-spacing: -0.5px;
+  }
+  .logo-pill svg { width: 20px; height: 20px; }
+  .hero h1 {
+    font-size: clamp(22px, 5vw, 32px);
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+    line-height: 1.2;
+  }
+  .hero p {
+    font-size: 15px;
+    opacity: 0.88;
+    max-width: 380px;
+    margin: 0 auto;
+  }
+
+  /* BENEFITS */
+  .benefits {
+    background: #a50000;
+    padding: 0.9rem 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    justify-content: center;
+  }
+  .bene {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: white;
+    font-size: 12.5px;
+    font-weight: 500;
+  }
+  .bene svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+  /* CONTAINER */
+  .container {
+    max-width: 640px;
+    margin: -1rem auto 0;
+    padding: 0 1rem;
+  }
+
+  /* CARD */
+  .card {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+    overflow: hidden;
+    margin-bottom: 1rem;
+  }
+  .card-header {
+    padding: 1rem 1.25rem 0.75rem;
+    border-bottom: 1px solid #f0f0f0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .card-header-icon {
+    width: 34px; height: 34px;
+    background: #FFF0F0;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    color: #CC0000;
+    flex-shrink: 0;
+  }
+  .card-header-icon svg { width: 18px; height: 18px; }
+  .card-header h2 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a1a1a;
+  }
+  .card-header p {
+    font-size: 12px;
+    color: #888;
+  }
+  .card-body { padding: 1.25rem; }
+
+  /* EXEC */
+  .exec-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #FFF0F0;
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 1.25rem;
+  }
+  .exec-avatar {
+    width: 40px; height: 40px;
+    background: #CC0000;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: white;
+    font-weight: 700;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .exec-name { font-size: 14px; font-weight: 600; color: #1a1a1a; }
+  .exec-role { font-size: 12px; color: #888; }
+
+  /* FORM */
+  .field-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-bottom: 1rem;
+  }
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .field label { font-size: 13px; font-weight: 500; color: #444; }
+  .field input, .field select, .field textarea {
+    font-size: 14px;
+    padding: 9px 12px;
+    border: 1.5px solid #e5e5e5;
+    border-radius: 8px;
+    background: #fafafa;
+    color: #1a1a1a;
+    font-family: inherit;
+    width: 100%;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    outline: none;
+    border-color: #CC0000;
+    box-shadow: 0 0 0 3px rgba(204,0,0,0.10);
+    background: white;
+  }
+  .field textarea { resize: vertical; min-height: 75px; }
+  .field input::placeholder, .field textarea::placeholder { color: #bbb; }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 1rem;
+    background: #f5f5f5;
+    padding: 4px;
+    border-radius: 10px;
+  }
+  .tab {
+    flex: 1;
+    padding: 8px 6px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    color: #888;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    font-family: inherit;
+  }
+  .tab svg { width: 15px; height: 15px; }
+  .tab.active { background: white; color: #CC0000; box-shadow: 0 1px 4px rgba(0,0,0,0.10); }
+
+  /* PLANS */
+  .plan-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 8px;
+    margin-bottom: 1rem;
+  }
+  .plan-label {
+    display: block;
+    border: 1.5px solid #e5e5e5;
+    border-radius: 10px;
+    padding: 10px 12px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+    background: #fafafa;
+  }
+  .plan-label:hover { border-color: #CC0000; background: #fff8f8; }
+  .plan-label.selected { border-color: #CC0000; background: #fff0f0; }
+  .plan-label input[type=radio] { display: none; }
+  .plan-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 50px;
+    margin-bottom: 5px;
+    letter-spacing: 0.03em;
+  }
+  .tag-tv { background: #FFE4E4; color: #a50000; }
+  .tag-phone { background: #DDEEFF; color: #0C447C; }
+  .plan-speed { font-size: 14px; font-weight: 600; color: #1a1a1a; }
+  .plan-mins { font-size: 11px; color: #888; margin-top: 1px; }
+  .plan-price { font-size: 16px; font-weight: 700; color: #CC0000; margin-top: 4px; }
+  .plan-original { font-size: 11px; color: #bbb; text-decoration: line-through; }
+  .plans-section { display: none; }
+  .plans-section.visible { display: block; }
+
+  /* NOTE */
+  .note {
+    font-size: 12.5px;
+    color: #666;
+    background: #FFF8F0;
+    border-left: 3px solid #CC0000;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 12px;
+    margin-bottom: 1rem;
+    line-height: 1.6;
+  }
+
+  /* UPLOAD */
+  .upload-zone {
+    border: 2px dashed #e0e0e0;
+    border-radius: 10px;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    cursor: pointer;
+    color: #999;
+    font-size: 13px;
+    background: #fafafa;
+    margin-bottom: 1rem;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .upload-zone:hover { border-color: #CC0000; background: #fff8f8; }
+  .upload-zone svg { width: 28px; height: 28px; margin-bottom: 8px; color: #ccc; display: block; margin-inline: auto; }
+
+  /* SUBMIT */
+  .submit-btn {
+    width: 100%;
+    background: #CC0000;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 14px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    letter-spacing: 0.01em;
+    transition: background 0.15s, transform 0.1s;
+  }
+  .submit-btn:hover { background: #a50000; }
+  .submit-btn:active { transform: scale(0.99); }
+
+  /* SUCCESS */
+  .success-screen {
+    display: none;
+    text-align: center;
+    padding: 2rem 1.25rem;
+  }
+  .success-screen svg { width: 56px; height: 56px; color: #CC0000; margin-bottom: 1rem; }
+  .success-screen h3 { font-size: 20px; margin-bottom: 0.5rem; }
+  .success-screen p { font-size: 14px; color: #666; max-width: 280px; margin: 0 auto; }
+
+  /* CONTACT FOOTER */
+  .contact-footer {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+    padding: 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+  }
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    color: #444;
+    text-decoration: none;
+    background: #f5f5f5;
+    padding: 7px 12px;
+    border-radius: 8px;
+    transition: background 0.15s;
+  }
+  .contact-item:hover { background: #FFE4E4; color: #CC0000; }
+  .contact-item svg { width: 16px; height: 16px; color: #CC0000; flex-shrink: 0; }
+
+  .section-gap { margin-bottom: 1rem; }
+  @media (max-width: 420px) {
+    .plan-grid { grid-template-columns: 1fr 1fr; }
+    .benefits { gap: 6px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="logo-pill">
+    <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>
+    Claro
+  </div>
+  <h1>Fibra Óptica disponible<br>en tu sector</h1>
+  <p>Disfruta la mejor conexión con velocidad y estabilidad garantizada</p>
+</div>
+
+<!-- BENEFITS -->
+<div class="benefits">
+  <div class="bene">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+    Instalación gratis
+  </div>
+  <div class="bene">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+    Sin costo por adelantado
+  </div>
+  <div class="bene">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+    Teléfono residencial gratis
+  </div>
+  <div class="bene">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+    100 minutos/mes gratis
+  </div>
+  <div class="bene">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"/></svg>
+    50% descuento por 12 meses
+  </div>
+  <div class="bene">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    Atención personalizada
+  </div>
+</div>
+
+<div class="container" style="margin-top: 1.5rem;">
+
+  <!-- PERSONAL DATA -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </div>
+      <div>
+        <h2>Datos personales</h2>
+        <p>Información de contacto del solicitante</p>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="exec-bar">
+        <div class="exec-avatar">JL</div>
+        <div>
+          <div class="exec-name">José Luis De La Rosa Báez</div>
+          <div class="exec-role">Ejecutivo de ventas · Emp. TD27233</div>
+        </div>
+      </div>
+
+      <div class="field-grid">
+        <div class="field">
+          <label>Nombre completo</label>
+          <input type="text" id="nombre" placeholder="Tu nombre y apellido" />
+        </div>
+        <div class="field">
+          <label>Cédula o pasaporte</label>
+          <input type="text" id="cedula" placeholder="Número de documento" />
+        </div>
+        <div class="field">
+          <label>Número de celular</label>
+          <input type="tel" id="celular" placeholder="809 / 829 / 849..." />
+        </div>
+        <div class="field">
+          <label>Correo electrónico</label>
+          <input type="email" id="email" placeholder="correo@ejemplo.com" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Dirección y sector</label>
+        <textarea id="direccion" placeholder="Calle, número, sector, municipio, provincia..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- PLANS -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+      </div>
+      <div>
+        <h2>Elige tu plan</h2>
+        <p>Precios con impuestos incluidos · 50% de descuento aplicado</p>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="tabs">
+        <button class="tab active" onclick="showPlans('tv', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          Internet + Claro TV
+        </button>
+        <button class="tab" onclick="showPlans('phone', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 11.42 19a19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13 1 .37 1.98.72 2.92a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.94.35 1.92.59 2.92.72A2 2 0 0 1 22 16.92z"/></svg>
+          Internet + Teléfono
+        </button>
+      </div>
+
+      <div class="plans-section visible" id="plans-tv">
+        <div class="plan-grid" id="grid-tv"></div>
+      </div>
+      <div class="plans-section" id="plans-phone">
+        <div class="plan-grid" id="grid-phone"></div>
+      </div>
+
+      <div class="note">
+        ⚡ El precio mostrado ya incluye el <strong>50% de descuento por los primeros 12 meses</strong>. Después del año, aplica el precio regular.
+      </div>
+    </div>
+  </div>
+
+  <!-- DOCUMENTS -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      </div>
+      <div>
+        <h2>Documentos requeridos</h2>
+        <p>Para procesar tu solicitud necesito 3 fotos</p>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="note">
+        📎 <strong>Foto frontal</strong> de tu cédula o pasaporte &nbsp;·&nbsp; <strong>Foto trasera</strong> del documento &nbsp;·&nbsp; <strong>Foto biométrica</strong> tuya sosteniendo tu cédula. <br>Te enviaré un ejemplo por WhatsApp si lo necesitas.
+      </div>
+      <div class="upload-zone" onclick="alert('Puedes enviar tus fotos directamente por WhatsApp al 809-498-9564 o al correo jose_de_la_rosa@claro.com.do')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <strong style="display:block; margin-bottom:3px; color:#555;">Adjuntar fotos</strong>
+        Toca aquí o envíalas por WhatsApp al finalizar
+      </div>
+
+      <div class="field section-gap">
+        <label>Comentarios adicionales (opcional)</label>
+        <textarea id="comentarios" placeholder="¿Alguna pregunta o información extra?"></textarea>
+      </div>
+
+      <button class="submit-btn" onclick="enviar()">
+        Enviar solicitud →
+      </button>
+    </div>
+
+    <div class="success-screen" id="success">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      <h3>¡Solicitud enviada!</h3>
+      <p>Me comunicaré contigo muy pronto para completar el proceso.</p>
+      <p style="margin-top: 1rem; font-size: 13px; color: #CC0000; font-weight: 600;">📱 809-498-9564</p>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="contact-footer">
+    <a class="contact-item" href="https://wa.me/18094989564">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+      WhatsApp: 809-498-9564
+    </a>
+    <a class="contact-item" href="tel:8495856744">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 11.42 19a19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13 1 .37 1.98.72 2.92a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.94.35 1.92.59 2.92.72A2 2 0 0 1 22 16.92z"/></svg>
+      849-585-6744
+    </a>
+    <a class="contact-item" href="mailto:jose_de_la_rosa@claro.com.do">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      jose_de_la_rosa@claro.com.do
+    </a>
+  </div>
+
+  <p style="text-align:center; font-size:11px; color:#bbb; margin-top: 1.25rem;">
+    © Claro República Dominicana · TD27233
+  </p>
+
+</div>
+
+<script>
+const plansTV = [
+  { speed: "75 / 40 Mbps", price: 2295 },
+  { speed: "100 / 50 Mbps", price: 2595 },
+  { speed: "200 / 100 Mbps", price: 3195 },
+  { speed: "300 / 150 Mbps", price: 3695 },
+  { speed: "400 / 200 Mbps", price: 4195 },
+];
+const plansPhone = [
+  { speed: "75 / 40 Mbps", mins: 100, price: 1199 },
+  { speed: "100 / 50 Mbps", mins: 100, price: 1499 },
+  { speed: "100 / 50 Mbps", mins: 200, price: 1599 },
+  { speed: "150 / 75 Mbps", mins: 100, price: 1799 },
+  { speed: "150 / 75 Mbps", mins: 200, price: 1899 },
+  { speed: "200 / 100 Mbps", mins: 100, price: 2099 },
+  { speed: "200 / 100 Mbps", mins: 200, price: 2199 },
+  { speed: "300 / 150 Mbps", mins: 100, price: 2599 },
+  { speed: "300 / 150 Mbps", mins: 200, price: 2699 },
+  { speed: "400 / 200 Mbps", mins: 100, price: 3099 },
+  { speed: "400 / 200 Mbps", mins: 200, price: 3199 },
+];
+
+let selectedPlan = null;
+
+function half(n) { return Math.round(n / 2).toLocaleString('es-DO'); }
+function fmt(n) { return n.toLocaleString('es-DO'); }
+
+function selectPlan(el, id) {
+  document.querySelectorAll('.plan-label').forEach(l => l.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedPlan = id;
+}
+
+function renderTV() {
+  document.getElementById('grid-tv').innerHTML = plansTV.map((p, i) => `
+    <label class="plan-label" id="tv-${i}" onclick="selectPlan(this, 'tv-${i}')">
+      <input type="radio" name="plan" value="tv-${i}">
+      <span class="plan-tag tag-tv">Internet + TV</span>
+      <div class="plan-speed">${p.speed}</div>
+      <div class="plan-mins">197 canales incluidos</div>
+      <div class="plan-price">RD$ ${half(p.price)}/mes</div>
+      <div class="plan-original">RD$ ${fmt(p.price)} precio regular</div>
+    </label>
+  `).join('');
+}
+
+function renderPhone() {
+  document.getElementById('grid-phone').innerHTML = plansPhone.map((p, i) => `
+    <label class="plan-label" id="ph-${i}" onclick="selectPlan(this, 'ph-${i}')">
+      <input type="radio" name="plan" value="ph-${i}">
+      <span class="plan-tag tag-phone">Internet + Teléfono</span>
+      <div class="plan-speed">${p.speed}</div>
+      <div class="plan-mins">${p.mins} minutos/mes</div>
+      <div class="plan-price">RD$ ${half(p.price)}/mes</div>
+      <div class="plan-original">RD$ ${fmt(p.price)} precio regular</div>
+    </label>
+  `).join('');
+}
+
+function showPlans(type, btn) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.plans-section').forEach(s => s.classList.remove('visible'));
+  btn.classList.add('active');
+  document.getElementById('plans-' + type).classList.add('visible');
+}
+
+function enviar() {
+  const nombre = document.getElementById('nombre').value.trim();
+  const celular = document.getElementById('celular').value.trim();
+  if (!nombre || !celular) {
+    alert('Por favor completa al menos tu nombre y número de celular.');
+    return;
+  }
+  const card = document.querySelector('.card:last-of-type .card-body');
+  card.style.display = 'none';
+  document.getElementById('success').style.display = 'block';
+
+  const plan = selectedPlan ? document.getElementById(selectedPlan)?.querySelector('.plan-speed')?.textContent : 'No seleccionado';
+  const email = document.getElementById('email').value;
+  const direccion = document.getElementById('direccion').value;
+  const wa = `Hola José Luis, me llamo ${nombre}. Quiero solicitar fibra óptica Claro. Plan: ${plan}. Celular: ${celular}.${email ? ' Email: ' + email : ''}${direccion ? ' Dirección: ' + direccion : ''}`;
+  setTimeout(() => {
+    window.open('https://wa.me/18094989564?text=' + encodeURIComponent(wa), '_blank');
+  }, 800);
+}
+
+renderTV();
+renderPhone();
+</script>
+</body>
+</html>
